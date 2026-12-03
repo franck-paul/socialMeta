@@ -5,7 +5,7 @@
 [![Issues](https://img.shields.io/github/issues/franck-paul/socialMeta)](https://github.com/franck-paul/socialMeta/issues)
 [![License](https://img.shields.io/github/license/franck-paul/socialMeta)](https://github.com/franck-paul/socialMeta/blob/main/LICENSE)
 
-## Description
+## Présentation
 
 Ce plugin permet d'intégrer dans l'entête des pages HTML du blog, des métadonnées sociales, utilisées en particulier sur les réseaux sociaux.
 
