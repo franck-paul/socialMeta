@@ -220,7 +220,7 @@ class Manage
 
         App::backend()->page()->openModule(
             My::name(),
-            My::cssLoad('admin')
+            My::cssLoad('admin') . App::backend()->page()->jsConfirmClose('frmreport')
         );
 
         echo App::backend()->page()->breadcrumb(
