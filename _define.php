@@ -19,9 +19,9 @@ if (isset($this) && is_object($this) && method_exists($this, 'registerModule') &
         'socialMeta',
         'Add social meta to your posts and pages',
         'Franck Paul',
-        '9.2',
+        '9.2.1',
         [
-            'date'        => '2026-12-20T10:42:55+0100',
+            'date'        => '2026-12-20T11:03:04+0100',
             'requires'    => [['core', '2.40']],
             'permissions' => 'My',
             'type'        => 'plugin',
