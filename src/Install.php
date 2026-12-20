@@ -49,10 +49,8 @@ class Install
         $settings->put('description', '', App::blogWorkspace()::NS_STRING, 'Default description', false, true);
         $settings->put('image', '', App::blogWorkspace()::NS_STRING, 'Default image', false, true);
 
-        if ($settings->settingExists('google')) {
-            $settings->dropEvery('google', true);   // Global
-            $settings->dropEvery('google');         // All locals
-        }
+        // Remove no longer used parameter
+        $settings->dropEvery('google', true);
 
         return true;
     }

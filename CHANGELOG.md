@@ -1,5 +1,9 @@
 # Changelog
 
+## 9.2.1 — 2026-12-20
+
+- Fix installation/update (dropping no longer used parameter)
+
 ## 9.2 — 2026-12-20
 
 - Remove oldies (Google+ meta)
