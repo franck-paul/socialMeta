@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dotclear 2 socialMeta module\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-30 12:29+0200\n"
+"POT-Creation-Date: 2026-12-20 10:39+0100\n"
 "PO-Revision-Date: 2023-05-26 12:45+0000\n"
 "Last-Translator: Franck Paul <contact+transifex@open-time.net>, 2026\n"
 "Language-Team: French (https://app.transifex.com/open-time/teams/109573/fr/)\n"
@@ -50,29 +50,23 @@ msgstr ""
 "Ajouter des métadonnées sociales dans les autres contextes (home, archive, "
 "catégorie, tags, ...)"
 
-msgid "Use Open Graph (Mastodon/Facebook) social meta:"
-msgstr "Insérer les métadonnées pour Open Graph (Mastodon/Facebook) :"
+msgid "Use Open Graph social meta:"
+msgstr "Insérer les métadonnées sociales Open Graph :"
 
 msgid "Example of Open Graph metadata inserted into the header"
 msgstr "Exemple de métadonnées Open Graph insérées dans l'en-tête"
-
-msgid "Use Google social meta:"
-msgstr "Insérer les métadonnées pour Google :"
-
-msgid "Example of Google metadata inserted into the header"
-msgstr "Exemple de métadonnées Google insérées dans l'en-tête"
-
-msgid "Use Twitter/X social meta:"
-msgstr "Insérer les métadonnées pour Twitter/X :"
-
-msgid "Example of Twitter/X metadata inserted into the header"
-msgstr "Exemple de métadonnées Twitter/X insérées dans l'en-tête"
 
 msgid "Use JSON-LD social meta:"
 msgstr "Insérer les métadonnées au format JSON-LD :"
 
 msgid "Example of JSON-LD metadata inserted into the header"
 msgstr "Exemple de métadonnées JSON-LD insérées dans l'en-tête"
+
+msgid "Use Twitter/X social meta:"
+msgstr "Insérer les métadonnées pour Twitter/X :"
+
+msgid "Example of Twitter/X metadata inserted into the header"
+msgstr "Exemple de métadonnées Twitter/X insérées dans l'en-tête"
 
 msgid "Settings"
 msgstr "Réglages"
