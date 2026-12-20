@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\socialMeta;
@@ -42,12 +43,16 @@ class Install
         $settings->put('twitter_account', '', App::blogWorkspace()::NS_STRING, 'Twitter account', false, true);
         $settings->put('mastodon_account', '', App::blogWorkspace()::NS_STRING, 'Mastodon account', false, true);
         $settings->put('facebook', true, App::blogWorkspace()::NS_BOOL, 'Insert Facebook meta', false, true);
-        $settings->put('google', true, App::blogWorkspace()::NS_BOOL, 'Insert Google meta', false, true);
         $settings->put('twitter', true, App::blogWorkspace()::NS_BOOL, 'Insert Twitter meta', false, true);
         $settings->put('json_ld', true, App::blogWorkspace()::NS_BOOL, 'Insert JSON-LD meta', false, true);
         $settings->put('photo', false, App::blogWorkspace()::NS_BOOL, 'Photoblog', false, true);
         $settings->put('description', '', App::blogWorkspace()::NS_STRING, 'Default description', false, true);
         $settings->put('image', '', App::blogWorkspace()::NS_STRING, 'Default image', false, true);
+
+        if ($settings->settingExists('google')) {
+            $settings->dropEvery('google', true);   // Global
+            $settings->dropEvery('google');         // All locals
+        }
 
         return true;
     }

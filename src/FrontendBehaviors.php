@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\socialMeta;
@@ -35,8 +36,8 @@ class FrontendBehaviors
             return '';
         }
 
-        if (!$settings->getBool('facebook', false)
-            && !$settings->getBool('google', false)
+        if (
+            !$settings->getBool('facebook', false)
             && !$settings->getBool('twitter', false)
             && !$settings->getBool('json_ld', false)
         ) {
@@ -50,7 +51,8 @@ class FrontendBehaviors
         // Check if context is a single one (post, page, …)
         $single = false;
         $schema = 'WebPage';
-        if (App::url()->isType(['post', 'preview'])
+        if (
+            App::url()->isType(['post', 'preview'])
             && App::frontend()->context()->posts instanceof MetaRecord
             && App::frontend()->context()->posts->strField('post_type') === 'post'
         ) {
@@ -61,7 +63,8 @@ class FrontendBehaviors
 
             $single = true;
             $schema = 'Article';
-        } elseif (App::url()->isType(['pages', 'preview'])
+        } elseif (
+            App::url()->isType(['pages', 'preview'])
             && App::frontend()->context()->posts instanceof MetaRecord
             && App::frontend()->context()->posts->strField('post_type') === 'page'
         ) {
@@ -99,7 +102,10 @@ class FrontendBehaviors
             $lang      = $post_lang !== '' ? $post_lang : $lang;
 
             // Page/Post date
-            $date = App::frontend()->context()->posts->getDate('%Y%m%d');
+            $date = Date::iso8601(
+                (int) strtotime(App::frontend()->context()->posts->strField('post_dt')),
+                App::frontend()->context()->posts->strField('post_tz')
+            );
 
             // Post/Page content
             $content = $_Str(App::frontend()->context()->posts->getExcerpt()) . ' ' . $_Str(App::frontend()->context()->posts->getContent());
@@ -275,10 +281,10 @@ class FrontendBehaviors
             // Facebook/Mastodon meta
             echo
             '<meta property="og:type" content="' . ($single ? 'article' : 'website') . '">' . "\n" .
-            '<meta property="og:title" content="' . $title . '">' . "\n" .
-            '<meta property="og:url" content="' . $_Str($url) . '">' . "\n" .
-            '<meta property="og:site_name" content="' . App::blog()->name() . '">' . "\n" .
-            '<meta property="og:description" content="' . $_Str($content) . '">' . "\n";
+                '<meta property="og:title" content="' . $title . '">' . "\n" .
+                '<meta property="og:url" content="' . $_Str($url) . '">' . "\n" .
+                '<meta property="og:site_name" content="' . App::blog()->name() . '">' . "\n" .
+                '<meta property="og:description" content="' . $_Str($content) . '">' . "\n";
             if (strlen((string) $media['img']) !== 0) {
                 echo
                 '<meta property="og:image" content="' . $media['img'] . '">' . "\n";
@@ -294,17 +300,6 @@ class FrontendBehaviors
             }
         }
 
-        if ($settings->getBool('google', false)) {
-            // Google+
-            echo
-            '<meta itemprop="name" content="' . $title . '">' . "\n" .
-            '<meta itemprop="description" content="' . $_Str($content) . '">' . "\n";
-            if (strlen((string) $media['img']) !== 0) {
-                echo
-                '<meta itemprop="image" content="' . $media['img'] . '">' . "\n";
-            }
-        }
-
         if ($settings->getBool('twitter', false)) {
             // Twitter account
             $account = $settings->getStr('twitter_account', false);
@@ -315,8 +310,8 @@ class FrontendBehaviors
             // Twitter
             echo
             '<meta name="twitter:card" content="' . ((bool) $media['large'] ? 'summary_large_image' : 'summary') . '">' . "\n" .
-            '<meta name="twitter:title" content="' . $title . '">' . "\n" .
-            '<meta name="twitter:description" content="' . $_Str($content) . '">' . "\n";
+                '<meta name="twitter:title" content="' . $title . '">' . "\n" .
+                '<meta name="twitter:description" content="' . $_Str($content) . '">' . "\n";
             if (strlen((string) $media['img']) !== 0) {
                 echo
                 '<meta name="twitter:image" content="' . $media['img'] . '">' . "\n";
@@ -329,7 +324,7 @@ class FrontendBehaviors
             if (strlen($account) !== 0) {
                 echo
                 '<meta name="twitter:site" content="' . $account . '">' . "\n" .
-                '<meta name="twitter:creator" content="' . $account . '">' . "\n";
+                    '<meta name="twitter:creator" content="' . $account . '">' . "\n";
             }
         }
 
@@ -395,10 +390,10 @@ class FrontendBehaviors
             if ($valid) {
                 echo
                 '<script type="application/ld+json">' . "\n" .
-                '{' . "\n" .
-                implode(',' . "\n", $json_lines) . "\n" .
-                '}' . "\n" .
-                '</script>' . "\n";
+                    '{' . "\n" .
+                    implode(',' . "\n", $json_lines) . "\n" .
+                    '}' . "\n" .
+                    '</script>' . "\n";
             }
         }
 

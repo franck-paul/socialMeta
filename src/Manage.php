@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\socialMeta;
@@ -65,7 +66,6 @@ class Manage
                 $settings->put('twitter_account', '', App::blogWorkspace()::NS_STRING, 'Twitter account', false);
                 $settings->put('mastodon_account', '', App::blogWorkspace()::NS_STRING, 'Mastodon account', false);
                 $settings->put('facebook', true, App::blogWorkspace()::NS_BOOL, 'Insert Facebook meta', false);
-                $settings->put('google', true, App::blogWorkspace()::NS_BOOL, 'Insert Google meta', false);
                 $settings->put('twitter', true, App::blogWorkspace()::NS_BOOL, 'Insert Twitter meta', false);
                 $settings->put('json_ld', true, App::blogWorkspace()::NS_BOOL, 'Insert JSON-LD meta', false);
                 $settings->put('photo', false, App::blogWorkspace()::NS_BOOL, 'Photoblog', false);
@@ -92,7 +92,6 @@ class Manage
                 $sm_twitter_account  = trim(Html::escapeHTML($_Str('sm_twitter_account')));
                 $sm_mastodon_account = trim(Html::escapeHTML($_Str('sm_mastodon_account')));
                 $sm_facebook         = $_Bool('sm_facebook');
-                $sm_google           = $_Bool('sm_google');
                 $sm_twitter          = $_Bool('sm_twitter');
                 $sm_json_ld          = $_Bool('sm_json_ld');
                 $sm_photo            = $_Bool('sm_photo');
@@ -107,7 +106,6 @@ class Manage
                 $settings->put('twitter_account', $sm_twitter_account, App::blogWorkspace()::NS_STRING);
                 $settings->put('mastodon_account', $sm_mastodon_account, App::blogWorkspace()::NS_STRING);
                 $settings->put('facebook', $sm_facebook, App::blogWorkspace()::NS_BOOL);
-                $settings->put('google', $sm_google, App::blogWorkspace()::NS_BOOL);
                 $settings->put('twitter', $sm_twitter, App::blogWorkspace()::NS_BOOL);
                 $settings->put('json_ld', $sm_json_ld, App::blogWorkspace()::NS_BOOL);
                 $settings->put('photo', $sm_photo, App::blogWorkspace()::NS_BOOL);
@@ -144,7 +142,6 @@ class Manage
         $sm_twitter_account  = $settings->getStr('twitter_account', false);
         $sm_mastodon_account = $settings->getStr('mastodon_account', false);
         $sm_facebook         = $settings->getBool('facebook', false);
-        $sm_google           = $settings->getBool('google', false);
         $sm_twitter          = $settings->getBool('twitter', false);
         $sm_json_ld          = $settings->getBool('json_ld', false);
         $sm_photo            = $settings->getBool('photo', false);
@@ -155,13 +152,13 @@ class Manage
         $open_graph = sprintf(
             Html::escapeHTML(
                 '<meta property="og:type" content="website">' . "\n" .
-                '<meta property="og:title" content="%s">' . "\n" .
-                '<meta property="og:url" content="%s">' . "\n" .
-                '<meta property="og:site_name" content="%s">' . "\n" .
-                '<meta property="og:description" content="%s">' . "\n" .
-                '<meta property="og:image" content="%s">' . "\n" .
-                '<meta property="og:image:alt" content="%s">' . "\n" .
-                '<meta property="fediverse:creator" content="%s">'
+                    '<meta property="og:title" content="%s">' . "\n" .
+                    '<meta property="og:url" content="%s">' . "\n" .
+                    '<meta property="og:site_name" content="%s">' . "\n" .
+                    '<meta property="og:description" content="%s">' . "\n" .
+                    '<meta property="og:image" content="%s">' . "\n" .
+                    '<meta property="og:image:alt" content="%s">' . "\n" .
+                    '<meta property="fediverse:creator" content="%s">'
             ),
             '<mark>' . App::blog()->name() . '</mark>',
             '<mark>' . App::blog()->url() . '</mark>',
@@ -171,25 +168,15 @@ class Manage
             '',
             '<mark>' . $sm_mastodon_account . '</mark>'
         );
-        $item_prop = sprintf(
-            Html::escapeHTML(
-                '<meta itemprop="name" content="%s">' . "\n" .
-                '<meta itemprop="description" content="%s">' . "\n" .
-                '<meta itemprop="image" content="%s">'
-            ),
-            '<mark>' . App::blog()->name() . '</mark>',
-            '<mark>' . $sm_description . '</mark>',
-            '<mark>' . $sm_image . '</mark>'
-        );
         $twitter_meta = sprintf(
             Html::escapeHTML(
                 '<meta name="twitter:card" content="summary">' . "\n" .
-                '<meta name="twitter:title" content="%s">' . "\n" .
-                '<meta name="twitter:description" content="%s">' . "\n" .
-                '<meta name="twitter:image" content="%s">' . "\n" .
-                '<meta name="twitter:image:alt" content="">' . "\n" .
-                '<meta name="twitter:site" content="%s">' . "\n" .
-                '<meta name="twitter:creator" content="%s">'
+                    '<meta name="twitter:title" content="%s">' . "\n" .
+                    '<meta name="twitter:description" content="%s">' . "\n" .
+                    '<meta name="twitter:image" content="%s">' . "\n" .
+                    '<meta name="twitter:image:alt" content="">' . "\n" .
+                    '<meta name="twitter:site" content="%s">' . "\n" .
+                    '<meta name="twitter:creator" content="%s">'
             ),
             '<mark>' . App::blog()->name() . '</mark>',
             '<mark>' . $sm_description . '</mark>',
@@ -200,16 +187,16 @@ class Manage
         $json_ld = sprintf(
             Html::escapeHTML(
                 '<script type="application/ld+json">' . "\n" .
-                '{' . "\n" .
-                '"@context": "https://schema.org",' . "\n" .
-                '"@type": "WebSite",' . "\n" .
-                '"name": "%s",' . "\n" .
-                '"url": "%s",' . "\n" .
-                '"description": "%s",' . "\n" .
-                '"inLanguage": "%s",' . "\n" .
-                '"author": { "@type": "Person", "name": "%s" }' . "\n" .
-                '}' . "\n" .
-                '</script>'
+                    '{' . "\n" .
+                    '"@context": "https://schema.org",' . "\n" .
+                    '"@type": "WebSite",' . "\n" .
+                    '"name": "%s",' . "\n" .
+                    '"url": "%s",' . "\n" .
+                    '"description": "%s",' . "\n" .
+                    '"inLanguage": "%s",' . "\n" .
+                    '"author": { "@type": "Person", "name": "%s" }' . "\n" .
+                    '}' . "\n" .
+                    '</script>'
             ),
             '<mark>' . App::blog()->name() . '</mark>',
             '<mark>' . App::blog()->url() . '</mark>',
@@ -279,13 +266,13 @@ class Manage
                             ]),
                         (new Single('hr')),
 
-                        // Specific Facebook/Mastodon
+                        // Open Graph
                         (new Para())
                             ->separator(' ')
                             ->items([
                                 (new Checkbox('sm_facebook', $sm_facebook))
                                     ->value(1),
-                                (new Label(__('Use Open Graph (Mastodon/Facebook) social meta:')))
+                                (new Label(__('Use Open Graph social meta:')))
                                     ->for('sm_facebook')
                                     ->class('classic'),
                             ]),
@@ -303,26 +290,26 @@ class Manage
                                     ]),
                             ]),
 
-                        // Specific Google
+                        // JSON-LD
                         (new Para())
                             ->separator(' ')
                             ->items([
-                                (new Checkbox('sm_google', $sm_google))
+                                (new Checkbox('sm_json_ld', $sm_json_ld))
                                     ->value(1),
-                                (new Label(__('Use Google social meta:')))
-                                    ->for('sm_google')
+                                (new Label(__('Use JSON-LD social meta:')))
+                                    ->for('sm_json_ld')
                                     ->class('classic'),
                             ]),
                         (new Details())
                             ->class(['form-note', 'socialmeta_sample'])
-                            ->summary((new Summary(__('Example of Google metadata inserted into the header'))))
+                            ->summary((new Summary(__('Example of JSON-LD metadata inserted into the header'))))
                             ->items([
                                 (new Para('open_graph', 'pre'))
                                     ->items([
                                         (new Para(null, 'code'))
                                             ->class('language-html')
                                             ->items([
-                                                (new Text(null, $item_prop)),
+                                                (new Text(null, $json_ld)),
                                             ]),
                                     ]),
                             ]),
@@ -351,29 +338,6 @@ class Manage
                                     ]),
                             ]),
 
-                        // Specific JSON-LD
-                        (new Para())
-                            ->separator(' ')
-                            ->items([
-                                (new Checkbox('sm_json_ld', $sm_json_ld))
-                                    ->value(1),
-                                (new Label(__('Use JSON-LD social meta:')))
-                                    ->for('sm_json_ld')
-                                    ->class('classic'),
-                            ]),
-                        (new Details())
-                            ->class(['form-note', 'socialmeta_sample'])
-                            ->summary((new Summary(__('Example of JSON-LD metadata inserted into the header'))))
-                            ->items([
-                                (new Para('open_graph', 'pre'))
-                                    ->items([
-                                        (new Para(null, 'code'))
-                                            ->class('language-html')
-                                            ->items([
-                                                (new Text(null, $json_ld)),
-                                            ]),
-                                    ]),
-                            ]),
                     ]),
 
                 // Settings

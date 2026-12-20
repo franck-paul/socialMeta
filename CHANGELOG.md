@@ -1,5 +1,14 @@
 # Changelog
 
+## 9.2 — 2026-12-20
+
+- Remove oldies (Google+ meta)
+- Fix date format in JSON-LD block
+
+## 9.1 — 2026-12-19
+
+- Add form monitoring
+
 ## 9.0 — 2026-11-08
 
 - Fix version number which have not been merged from main branch
