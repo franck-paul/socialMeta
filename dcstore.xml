@@ -1,11 +1,11 @@
 <modules xmlns:da="http://dotaddict.org/da/">
   <module id="socialMeta">
     <name>socialMeta</name>
-    <version>9.1</version>
+    <version>9.2</version>
     <author>Franck Paul</author>
     <desc>Add social meta to your posts and pages</desc>
-    <date>2026-12-19T10:48:02+0100</date>
-    <file>https://github.com/franck-paul/socialMeta/releases/download/9.1/plugin-socialMeta-9.1.zip</file>
+    <date>2026-12-20T10:42:55+0100</date>
+    <file>https://github.com/franck-paul/socialMeta/releases/download/9.2/plugin-socialMeta-9.2.zip</file>
     <da:dcmin>2.40</da:dcmin>
     <da:details>https://dotclear.org/plugin/detail/socialMeta</da:details>
     <da:support>https://github.com/franck-paul/socialMeta</da:support>
